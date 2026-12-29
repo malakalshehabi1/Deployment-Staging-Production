@@ -1,0 +1,72 @@
+{
+ "v110": {
+  "ver": "1.1.0",
+  "commit": "394b012",
+  "deploy": [
+   "$ scripts/deploy.sh staging 394b012   # v1.1.0 (discount codes)",
+   "[deploy] target=staging ref=394b012 commit=394b012",
+   "[build] staging v1.1.0 (394b012) -> ~/Demo/.deploy/staging/releases/20261215T151142Z-394b012",
+   "[deploy] OK  staging is now serving 394b012 at http://127.0.0.1:4000"
+  ],
+  "promote": [
+   "$ scripts/promote.sh",
+   "[promote] commit currently on staging: 394b012",
+   "[promote] running smoke test on staging...",
+   "PASS  health.json -> status ok (HTTP 200)",
+   "PASS  environment is \"staging\" (got \"staging\")",
+   "PASS  commit is 394b012 (got 394b012)",
+   "      version 1.1.0",
+   "PASS  index.html served and contains the app shell",
+   "PASS  asset style.css (HTTP 200)",
+   "PASS  asset app.js (HTTP 200)",
+   "PASS  asset calc.js (HTTP 200)",
+   "FAIL  asset discount.js (HTTP 404)",
+   "SMOKE FAILED (1 check)",
+   "[promote] BLOCKED: staging failed its checks. Production was NOT touched.",
+   "(exit code 1)",
+   "$ curl -s localhost:5000/health.json   # production is untouched",
+   "{\"status\":\"ok\",\"env\":\"production\",\"version\":\"1.0.0\",\"commit\":\"b681e21\",\"builtAt\":\"2026-12-15T15:11:41.591Z\"}"
+  ]
+ },
+ "v111": {
+  "ver": "1.1.1",
+  "commit": "27d9568",
+  "deploy": [
+   "$ scripts/deploy.sh staging 27d9568   # v1.1.1 (fixed)",
+   "[deploy] target=staging ref=27d9568 commit=27d9568",
+   "[build] staging v1.1.1 (27d9568) -> ~/Demo/.deploy/staging/releases/20261215T151151Z-27d9568",
+   "[deploy] OK  staging is now serving 27d9568 at http://127.0.0.1:4000"
+  ],
+  "promote": [
+   "$ scripts/promote.sh",
+   "[promote] commit currently on staging: 27d9568",
+   "[promote] running smoke test on staging...",
+   "PASS  health.json -> status ok (HTTP 200)",
+   "PASS  environment is \"staging\" (got \"staging\")",
+   "PASS  commit is 27d9568 (got 27d9568)",
+   "      version 1.1.1",
+   "PASS  index.html served and contains the app shell",
+   "PASS  asset style.css (HTTP 200)",
+   "PASS  asset app.js (HTTP 200)",
+   "PASS  asset calc.js (HTTP 200)",
+   "PASS  asset discount.js (HTTP 200)",
+   "SMOKE PASSED",
+   "[promote] staging is healthy -> deploying the same commit to production",
+   "[deploy] target=production ref=27d9568 commit=27d9568",
+   "[build] production v1.1.1 (27d9568) -> ~/Demo/.deploy/production/releases/20261215T151151Z-27d9568",
+   "[deploy] OK  production is now serving 27d9568 at http://127.0.0.1:5000",
+   "PASS  health.json -> status ok (HTTP 200)",
+   "PASS  environment is \"production\" (got \"production\")",
+   "PASS  commit is 27d9568 (got 27d9568)",
+   "      version 1.1.1",
+   "PASS  index.html served and contains the app shell",
+   "PASS  asset style.css (HTTP 200)",
+   "PASS  asset app.js (HTTP 200)",
+   "PASS  asset calc.js (HTTP 200)",
+   "PASS  asset discount.js (HTTP 200)",
+   "SMOKE PASSED",
+   "$ curl -s localhost:5000/health.json",
+   "{\"status\":\"ok\",\"env\":\"production\",\"version\":\"1.1.1\",\"commit\":\"27d9568\",\"builtAt\":\"2026-12-15T15:11:51.791Z\"}"
+  ]
+ }
+}
